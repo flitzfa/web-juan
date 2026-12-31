@@ -1,7 +1,8 @@
 // Reproductor y botón de compartir, compartidos por las páginas de cada deportista.
 const audio = document.querySelector("audio");
 const button = document.querySelector(".play-toggle");
-const icon = document.querySelector(".play-icon");
+const iconPlay = document.querySelector(".icon-play");
+const iconPause = document.querySelector(".icon-pause");
 const progress = document.querySelector(".track-progress");
 const current = document.querySelector(".current-time");
 const duration = document.querySelector(".duration");
@@ -9,39 +10,63 @@ const shareButton = document.querySelector(".share-link");
 const copyToast = document.querySelector("#copy-toast");
 let toastTimer;
 
-const formatTime = (seconds) => Number.isFinite(seconds) ? Math.floor(seconds / 60) + ":" + Math.floor(seconds % 60).toString().padStart(2, "0") : "0:00";
-const setIcon = (playing) => {
-  icon.classList.toggle("fa-play", !playing);
-  icon.classList.toggle("fa-pause", playing);
-  icon.classList.toggle("pl-1", !playing);
+const formatTime = (seconds) =>
+  Number.isFinite(seconds)
+    ? `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`
+    : "0:00";
+
+const setPlayingState = (playing) => {
+  iconPlay?.toggleAttribute("hidden", playing);
+  iconPause?.toggleAttribute("hidden", !playing);
+  button?.setAttribute("aria-label", playing ? "Pausar canción" : "Reproducir canción");
 };
+
 const update = () => {
-  progress.value = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-  current.textContent = formatTime(audio.currentTime);
-  duration.textContent = formatTime(audio.duration);
+  if (!audio || !progress) return;
+  progress.value = audio.duration ? String((audio.currentTime / audio.duration) * 100) : "0";
+  if (current) current.textContent = formatTime(audio.currentTime);
+  if (duration) duration.textContent = formatTime(audio.duration);
 };
+
 const showToast = () => {
+  if (!copyToast) return;
   clearTimeout(toastTimer);
-  copyToast.classList.remove("opacity-0", "-translate-y-2");
-  copyToast.classList.add("opacity-100", "translate-y-0");
+  copyToast.classList.add("is-visible");
   toastTimer = setTimeout(() => {
-    copyToast.classList.add("opacity-0", "-translate-y-2");
-    copyToast.classList.remove("opacity-100", "translate-y-0");
+    copyToast.classList.remove("is-visible");
   }, 2000);
 };
 
-button.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
-audio.addEventListener("play", () => setIcon(true));
-audio.addEventListener("pause", () => setIcon(false));
-audio.addEventListener("loadedmetadata", update);
-audio.addEventListener("timeupdate", update);
-audio.addEventListener("ended", () => { setIcon(false); progress.value = 0; current.textContent = "0:00"; });
-progress.addEventListener("click", (event) => {
-  if (!audio.duration) return;
-  const rect = progress.getBoundingClientRect();
-  audio.currentTime = ((event.clientX - rect.left) / rect.width) * audio.duration;
+button?.addEventListener("click", () => {
+  if (!audio) return;
+  if (audio.paused) {
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
 });
-shareButton.addEventListener("click", async () => {
-  await navigator.clipboard.writeText(window.location.href);
-  showToast();
+
+audio?.addEventListener("play", () => setPlayingState(true));
+audio?.addEventListener("pause", () => setPlayingState(false));
+audio?.addEventListener("loadedmetadata", update);
+audio?.addEventListener("timeupdate", update);
+audio?.addEventListener("ended", () => {
+  setPlayingState(false);
+  if (progress) progress.value = "0";
+  if (current) current.textContent = "0:00";
+});
+
+progress?.addEventListener("input", () => {
+  if (!audio || !audio.duration) return;
+  audio.currentTime = (Number(progress.value) / 100) * audio.duration;
+  update();
+});
+
+shareButton?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast();
+  } catch {
+    showToast();
+  }
 });

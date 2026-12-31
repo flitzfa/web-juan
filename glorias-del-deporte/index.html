@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Glorias del deporte, álbum de música biográfica por Juan Enriquez, Nico Segovia y Fabricio Enriquez.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Glorias del deporte, álbum de música biográfica por Juan Enriquez, Nico Segovia y Fabricio Enriquez." />
   <title>Glorias del deporte | Música biográfica</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -15,151 +15,144 @@
   <meta property="og:url" content="https://juanenriquez.com.ar/glorias-del-deporte/" />
   <meta property="og:image" content="https://juanenriquez.com.ar/og/glorias-del-deporte.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header" aria-label="Navegación principal">
-    <a class="brand" href="#inicio" aria-label="Ir al inicio">
-      <span>Inicio</span>
-    </a>
+    <div class="wrap nav-bar">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">Glorias del Deporte</a>
 
-    <input id="menu-toggle" type="checkbox" class="peer hidden" aria-label="Abrir menú" />
-    <label for="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="menu-icon">
-        <line x1="3" y1="7"  x2="21" y2="7"  class="bar bar-top" />
-        <line x1="3" y1="12" x2="21" y2="12" class="bar bar-mid" />
-        <line x1="3" y1="17" x2="21" y2="17" class="bar bar-bot" />
-      </svg>
-    </label>
+      <input id="menu-toggle" type="checkbox" class="menu-checkbox" aria-label="Abrir menú" />
+      <label for="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="menu-icon">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </label>
 
-    <nav id="main-menu" class="site-nav">
-      <a data-menu-link href="../index.html">Web Principal</a>
-      <a data-menu-link href="#album">Álbum</a>
-      <a data-menu-link href="#concepto">Concepto</a>
-      <a data-menu-link href="#canciones">Canciones</a>
-      <a data-menu-link href="#creditos">Créditos</a>
-      <a data-menu-link href="#contacto">Contacto</a>
-    </nav>
+      <nav id="main-menu" class="site-nav">
+        <a data-menu-link href="../index.html">Web principal</a>
+        <a data-menu-link href="#canciones">Canciones</a>
+        <a data-menu-link href="#album">Álbum</a>
+        <a data-menu-link href="#creditos">Créditos</a>
+        <a data-menu-link href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </header>
 
   <main id="inicio">
-    <!-- Hero con slideshow automático y contenido fijo superpuesto. -->
     <section class="hero" aria-label="Presentación del álbum">
-      <div class="hero-slider" aria-hidden="true">
-        <img class="hero-slide is-active" src="images/ailin-perez.webp" alt="">
-        <img class="hero-slide" src="images/el-pato-fillol.webp" alt="">
-        <img class="hero-slide" src="images/esteban-ribovics.webp" alt="">
-        <img class="hero-slide" src="images/francisco-prado.webp" alt="">
-        <img class="hero-slide" src="images/gaby-sabatini.webp" alt="">
-        <img class="hero-slide" src="images/ilia-topuria.webp" alt="">
-        <img class="hero-slide" src="images/noche-ufc.webp" alt="">
-        <img class="hero-slide" src="images/santiago-ponzinibbio.webp" alt="">
-      </div>
-      <div class="hero-overlay"></div>
-      <div class="hero-content reveal">
-        <p class="eyebrow">8 canciones originales</p>
-        <h1>Glorias del deporte</h1>
-        <p class="subtitle">Música biográfica</p>
-        <a class="primary-button" href="#canciones">Escuchar ahora</a>
+      <div class="wrap">
+        <h1 class="hero-title">Glorias del deporte</h1>
+        <p class="hero-sub">
+          Ocho retratos sonoros de combate, historia y superación dedicados a figuras del MMA y leyendas argentinas.
+        </p>
+        <div class="hero-cta-wrap">
+          <a class="btn-crimson" href="#canciones">Escuchar singles <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="roster-strip">
+          <a href="francisco-prado.html" class="roster-tile"><img src="images/francisco-prado.webp" alt="Francisco Prado" /></a>
+          <a href="ailin-perez.html" class="roster-tile"><img src="images/ailin-perez.webp" alt="Ailín Pérez" /></a>
+          <a href="gaby-sabatini.html" class="roster-tile"><img src="images/gaby-sabatini.webp" alt="Gaby Sabatini" /></a>
+          <a href="el-pato-fillol.html" class="roster-tile"><img src="images/el-pato-fillol.webp" alt="El Pato Fillol" /></a>
+        </div>
       </div>
     </section>
 
-    <!-- Sobre el álbum (Texto actualizado) -->
-    <section id="album" class="section about-section">
-      <div class="section-copy reveal">
-        <p class="eyebrow">Sobre el álbum</p>
-        <h2>Retratos sonoros de espíritu, historia y arena.</h2>
-      </div>
-      <div class="about-text reveal">
-        <p>El álbum se presenta como una colección de homenajes musicales dedicados a figuras del deporte, principalmente relacionadas con las artes marciales mixtas, pero también abarcando disciplinas históricas y populares de Argentina como el fútbol y el tenis. A través de distintos estilos, cada canción construye el retrato de un atleta desde una mirada emocional, resaltando tanto sus logros deportivos como sus valores personales.</p>
-        <p>El eje central del proyecto es la admiración hacia quienes representan esfuerzo, disciplina, resiliencia y superación. Las letras no se limitan a describir victorias o estadísticas: también hablan de sacrificios, sueños cumplidos, raíces humildes y orgullo nacional. En ese sentido, el álbum funciona casi como una “galería de héroes deportivos”, donde cada tema intenta capturar la esencia humana y competitiva de sus protagonistas.</p>
-        <p>En conjunto, el disco se siente como un homenaje a la mentalidad competitiva y al espíritu de superación, utilizando la música como forma de inmortalizar historias deportivas y conectar emocionalmente con quienes admiran a estos atletas.</p>
+    <section id="canciones" class="section-dark">
+      <div class="wrap">
+        <h2 class="section-heading">Singles del álbum</h2>
+        <p class="section-intro">
+          Musicalmente, el proyecto mezcla géneros modernos y tradicionales para adaptarse a la identidad de cada figura homenajeada: bases urbanas y agresivas para los luchadores, rock vibrante para los himnos deportivos y momentos melódicos para figuras históricas.
+        </p>
+        <div class="tracks-grid" id="tracksGrid" aria-label="Lista de canciones"></div>
       </div>
     </section>
 
-    <!-- Nueva Sección: Concepto / Ejes temáticos -->
-    <section id="concepto" class="section concept-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Inspiración</p>
-        <h2>Los tres pilares del proyecto</h2>
-      </div>
-      <div class="concept-grid">
-        <article class="concept-card reveal">
-          <span class="concept-tag">El Universo MMA & UFC</span>
-          <h3>Intensidad y Combate</h3>
-          <p>Gran parte del disco está marcada por la presencia del universo MMA/UFC, con canciones dedicadas a Ailín Pérez, Esteban Ribovics, Francisco Prado, Ilia Topuria y Santiago Ponzinibbio. Estas pistas transmiten intensidad, adrenalina y espíritu de lucha, utilizando referencias técnicas del combate para darle autenticidad a las historias. A la vez, muestran diferentes perfiles de peleadores: desde pioneros admirados hasta jóvenes promesas o campeones consagrados.</p>
-        </article>
-        <article class="concept-card reveal">
-          <span class="concept-tag">Leyendas de Argentina</span>
-          <h3>Nostalgia y Orgullo</h3>
-          <p>Por otro lado, temas como “El Pato Fillol” y “Gaby Sabatini” aportan una dimensión más nostálgica y patriótica, celebrando leyendas del deporte argentino desde un enfoque más emotivo y popular. Esto le da variedad al álbum y evita que se encierre únicamente en la temática de combate.</p>
-        </article>
-        <article class="concept-card reveal">
-          <span class="concept-tag">El Espectáculo</span>
-          <h3>La Experiencia Colectiva</h3>
-          <p>“Noche UFC” cumple un rol especial dentro del disco porque no homenajea a una persona concreta, sino a toda la experiencia del espectáculo deportivo: la expectativa, la pasión de los fanáticos y la energía de las grandes veladas de pelea. Gracias a eso, el álbum también celebra la cultura alrededor del deporte y no solo a sus protagonistas.</p>
-        </article>
+    <section id="album" class="section-light">
+      <div class="wrap">
+        <div class="about-split">
+          <h2 class="section-heading">Retratos sonoros de espíritu, historia y arena.</h2>
+          <div class="about-prose">
+            <p>
+              El álbum se presenta como una colección de homenajes musicales dedicados a figuras del deporte, principalmente relacionadas con las artes marciales mixtas, pero también abarcando disciplinas históricas y populares de Argentina como el fútbol y el tenis.
+            </p>
+            <p>
+              El eje central del proyecto es la admiración hacia quienes representan esfuerzo, disciplina, resiliencia y superación. Las letras hablan de sacrificios, sueños cumplidos, raíces humildes y orgullo nacional, funcionando como una galería de héroes deportivos donde cada tema captura la esencia humana y competitiva de sus protagonistas.
+            </p>
+          </div>
+        </div>
+
+        <div id="concepto" class="pillars-grid">
+          <article class="pillar">
+            <h3>Intensidad y combate</h3>
+            <p>
+              Canciones dedicadas a Ailín Pérez, Esteban Ribovics, Francisco Prado, Ilia Topuria y Santiago Ponzinibbio: intensidad, adrenalina, referencias técnicas del combate y espíritu de lucha.
+            </p>
+          </article>
+          <article class="pillar">
+            <h3>Nostalgia y orgullo</h3>
+            <p>
+              “El Pato Fillol” y “Gaby Sabatini” aportan una dimensión nostálgica y patriótica, celebrando leyendas del deporte argentino desde un enfoque emotivo y popular.
+            </p>
+          </article>
+          <article class="pillar">
+            <h3>La experiencia colectiva</h3>
+            <p>
+              “Noche UFC” homenajea toda la experiencia del espectáculo deportivo: la expectativa, la pasión de los fanáticos y la energía de las grandes veladas de pelea.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Tarjetas de canciones (Con introducción añadida) -->
-    <section id="canciones" class="section tracks-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Canciones</p>
-        <h2>Singles del álbum</h2>
-        <p class="section-intro">Musicalmente, el proyecto mezcla géneros modernos y tradicionales para adaptarse a la identidad de cada figura homenajeada. Hay bases urbanas y agresivas para los luchadores, rock vibrante para los himnos deportivos y momentos más melódicos o festivos para figuras históricas. Aun con esa diversidad, el álbum mantiene una coherencia temática basada en la épica, la motivación y el orgullo.</p>
-      </div>
-      <div class="tracks-grid" id="tracksGrid" aria-label="Lista de canciones"></div>
-    </section>
-
-<section id="creditos" class="section credits-section">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Créditos</p>
-        <h2>Integrantes del proyecto</h2>
-      </div>
-      <div class="credits-grid">
-        <article class="credit-card reveal">
-          <span>Autor / Compositor / Guitarra</span>
-          <h3>Juan Enriquez</h3>
-        </article>
-        <article class="credit-card reveal">
-          <span>Charango y ronroco</span>
-          <h3>Nico Segovia</h3>
-        </article>
-        <article class="credit-card reveal">
-          <span>Voz</span>
-          <h3>Fabricio Enriquez</h3>
-        </article>
-        <article class="credit-card reveal">
-          <span>Teclados</span>
-          <h3>Mauro Díaz</h3>
-        </article>
-        <article class="credit-card reveal">
-          <span>Bajos</span>
-          <h3>Walter Zelaya</h3>
-        </article>
+    <section id="creditos" class="section-dark">
+      <div class="wrap">
+        <h2 class="section-heading">Integrantes del proyecto</h2>
+        <div class="credits-list">
+          <div class="credit-row"><span class="credit-role">Autor, compositor y guitarra</span><span class="credit-name">Juan Enriquez</span></div>
+          <div class="credit-row"><span class="credit-role">Charango y ronroco</span><span class="credit-name">Nico Segovia</span></div>
+          <div class="credit-row"><span class="credit-role">Voz</span><span class="credit-name">Fabricio Enriquez</span></div>
+          <div class="credit-row"><span class="credit-role">Teclados</span><span class="credit-name">Mauro Díaz</span></div>
+          <div class="credit-row"><span class="credit-role">Bajos</span><span class="credit-name">Walter Zelaya</span></div>
+        </div>
       </div>
     </section>
 
-    <section id="contacto" class="section contact-section">
-      <div class="contact-panel reveal">
-        <p class="eyebrow">Contacto</p>
-        <h2>Juan Enriquez</h2>
-        <div class="contact-links">
-          <a href="https://instagram.com/profe.vintage" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://wa.me/541161667220" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="tel:+541161667220">+54 11 6166-7220</a>
+    <section id="contacto" class="section-light">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="section-heading">Contacto</h2>
+          <p class="section-intro">Para escuchar, compartir o consultar sobre Glorias del Deporte.</p>
+        </div>
+        <div class="contact-channels">
+          <a href="https://instagram.com/profe.vintage" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-label">Instagram</span>
+            <span class="channel-value">@profe.vintage</span>
+          </a>
+          <a href="https://wa.me/541161667220" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <span class="channel-label">WhatsApp</span>
+            <span class="channel-value">Enviar mensaje</span>
+          </a>
+          <a href="tel:+541161667220" class="channel-row">
+            <span class="channel-label">Teléfono</span>
+            <span class="channel-value">+54 11 6166-7220</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Glorias del deporte · Música biográfica</p>
-    <p class="footer-credit">Autor y compositor: <a href="../index.html" class="footer-link">Juan Enriquez</a></p>
+    <div class="wrap footer-inner">
+      <p>Glorias del deporte · Música biográfica</p>
+      <p>Autor y compositor: <a href="../index.html" class="footer-link">Juan Enriquez</a></p>
+    </div>
   </footer>
 
   <script src="script.js"></script>
