@@ -1,4 +1,8 @@
 const siteHeader = document.querySelector(".site-header");
+const currentYear = String(new Date().getFullYear());
+document.querySelectorAll("[data-current-year]").forEach((el) => {
+  el.textContent = currentYear;
+});
 const menuToggle = document.querySelector("#menu-toggle");
 const menuButton = document.querySelector("[data-menu-button]");
 const menuIconOpen = document.querySelector("#menu-icon-open");
