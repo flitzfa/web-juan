@@ -4,20 +4,21 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Cormorant Garamond', 'serif'],
-        sans: ['Inter', 'sans-serif']
+        display: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif']
       },
       colors: {
-        ink: '#111214',
-        night: '#171718',
-        wine: '#7d2733',
-        brass: '#c89b55',
-        paper: '#f6f0e7',
-        sage: '#7d8a6f'
-      },
-      boxShadow: {
-        album: '0 28px 70px rgba(17, 18, 20, 0.24)',
-        glow: '0 20px 60px rgba(200, 155, 85, 0.22)'
+        stage: '#0d1014',
+        'stage-elevated': '#151921',
+        gallery: '#f4f4f0',
+        'gallery-surface': '#ebebe5',
+        ink: '#0d1014',
+        'ink-muted': '#4b525c',
+        paper: '#f4f4f0',
+        'paper-muted': '#a6aeb8',
+        brass: '#d49b38',
+        'brass-hover': '#e4b156',
+        crimson: '#9e2a3b'
       }
     }
   }

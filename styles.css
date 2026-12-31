@@ -1,72 +1,176 @@
+:root {
+  --stage: #0d1014;
+  --stage-elevated: #151921;
+  --stage-line: rgba(244, 244, 240, 0.12);
+  --gallery: #f4f4f0;
+  --gallery-surface: #ebebe5;
+  --gallery-line: rgba(13, 16, 20, 0.12);
+  --ink: #0d1014;
+  --ink-muted: #4b525c;
+  --paper: #f4f4f0;
+  --paper-muted: #a6aeb8;
+  --brass: #d49b38;
+  --brass-hover: #e4b156;
+  --crimson: #9e2a3b;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #f6f0e7;
+  background: var(--stage);
+  color: var(--ink);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--stage-line);
+  background: rgba(13, 16, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background: rgba(13, 16, 20, 0.96);
+  border-bottom-color: rgba(244, 244, 240, 0.16);
+}
+
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(212, 155, 56, 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 85% 20%, rgba(158, 42, 59, 0.18), transparent 60%),
+    var(--stage);
 }
 
 .nav-link {
   position: relative;
+  transition: color 180ms var(--ease-out);
 }
 
 .nav-link::after {
-  background: #c89b55;
-  bottom: -8px;
+  background: var(--brass);
+  bottom: -6px;
   content: "";
-  height: 2px;
+  height: 1.5px;
   left: 0;
   position: absolute;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 180ms ease;
+  transition: transform 200ms var(--ease-out);
   width: 100%;
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
+.btn-primary {
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.stage-tile {
+  border: 1px solid var(--stage-line);
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.stage-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 155, 56, 0.55);
+}
+
+.album-feature {
+  transition: transform 220ms var(--ease-out);
+}
+
+.album-feature:hover {
+  transform: translateY(-4px);
+}
+
 .album-cover img {
   display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+.album-feature:hover .album-cover img {
+  transform: scale(1.04);
 }
 
 .album-slide {
   inset: 0;
   opacity: 0;
   position: absolute;
-  transition: opacity 900ms ease, transform 700ms ease;
+  transition: opacity 750ms ease, transform 420ms var(--ease-out);
 }
 
 .album-slide.is-active {
   opacity: 1;
 }
 
-#audio-progress::-webkit-slider-thumb {
-  appearance: none;
-  background: #c89b55;
-  border: 3px solid #f6f0e7;
-  border-radius: 9999px;
-  box-shadow: 0 8px 24px rgba(200, 155, 85, .35);
-  height: 20px;
-  width: 20px;
+.catalog-item {
+  transition: background-color 180ms var(--ease-out);
 }
 
-#audio-progress::-moz-range-thumb {
-  background: #c89b55;
-  border: 3px solid #f6f0e7;
+.channel-row {
+  transition: color 180ms var(--ease-out);
+}
+
+.play-btn {
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.play-btn:hover {
+  transform: scale(1.04);
+}
+
+#audio-progress::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--brass);
+  border: 3px solid var(--paper);
   border-radius: 9999px;
-  box-shadow: 0 8px 24px rgba(200, 155, 85, .35);
+  box-shadow: 0 4px 16px rgba(212, 155, 56, 0.35);
   height: 18px;
   width: 18px;
 }
 
+#audio-progress::-moz-range-thumb {
+  background: var(--brass);
+  border: 3px solid var(--paper);
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(212, 155, 56, 0.35);
+  height: 16px;
+  width: 16px;
+}
+
 .footer-link {
-  color: inherit;
-  font-weight: 700;
-  border-bottom: 1px solid currentColor;
-  transition: color 180ms ease, border-color 180ms ease;
+  color: var(--paper);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(244, 244, 240, 0.35);
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
 
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: #c89b55;
-  border-bottom-color: #c89b55;
+  color: var(--brass);
+  border-bottom-color: var(--brass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

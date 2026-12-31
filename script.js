@@ -1,18 +1,25 @@
+const siteHeader = document.querySelector(".site-header");
 const menuToggle = document.querySelector("#menu-toggle");
 const menuButton = document.querySelector("[data-menu-button]");
-const menuIcon = menuButton?.querySelector("i");
+const menuIconOpen = document.querySelector("#menu-icon-open");
+const menuIconClose = document.querySelector("#menu-icon-close");
 const menuLinks = document.querySelectorAll("[data-menu-link]");
+
+function updateHeaderScroll() {
+  if (!siteHeader) return;
+  siteHeader.classList.toggle("is-scrolled", window.scrollY > 16);
+}
+
+window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+updateHeaderScroll();
 
 function setMenuState(isOpen) {
   if (!menuToggle) return;
 
   menuToggle.checked = isOpen;
   menuButton?.setAttribute("aria-expanded", String(isOpen));
-
-  if (menuIcon) {
-    menuIcon.classList.toggle("fa-bars", !isOpen);
-    menuIcon.classList.toggle("fa-xmark", isOpen);
-  }
+  menuIconOpen?.classList.toggle("hidden", isOpen);
+  menuIconClose?.classList.toggle("hidden", !isOpen);
 }
 
 menuToggle?.addEventListener("change", () => {
@@ -55,7 +62,8 @@ if (albumSlides.length > 1 && !reduceMotion) {
 
 const audioPlayer = document.querySelector("#audio-player");
 const audioToggle = document.querySelector("#audio-toggle");
-const audioToggleIcon = document.querySelector("#audio-toggle-icon");
+const audioIconPlay = document.querySelector("#audio-icon-play");
+const audioIconPause = document.querySelector("#audio-icon-pause");
 const audioProgress = document.querySelector("#audio-progress");
 const audioCurrentTime = document.querySelector("#audio-current-time");
 const audioDuration = document.querySelector("#audio-duration");
@@ -71,11 +79,10 @@ function formatAudioTime(seconds) {
 }
 
 function setAudioPlayingState(isPlaying) {
-  if (!audioToggleIcon || !audioToggle) return;
+  if (!audioToggle) return;
 
-  audioToggleIcon.classList.toggle("fa-play", !isPlaying);
-  audioToggleIcon.classList.toggle("fa-pause", isPlaying);
-  audioToggleIcon.classList.toggle("pl-1", !isPlaying);
+  audioIconPlay?.classList.toggle("hidden", isPlaying);
+  audioIconPause?.classList.toggle("hidden", !isPlaying);
   audioToggle.setAttribute(
     "aria-label",
     isPlaying ? "Pausar Jijiji selección" : "Reproducir Jijiji selección"
