@@ -161,6 +161,27 @@ body {
   width: 16px;
 }
 
+.volume-btn {
+  transition: color 180ms var(--ease-out);
+}
+
+.volume-range::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--brass);
+  border: 2px solid var(--paper);
+  border-radius: 9999px;
+  height: 12px;
+  width: 12px;
+}
+
+.volume-range::-moz-range-thumb {
+  background: var(--brass);
+  border: 2px solid var(--paper);
+  border-radius: 9999px;
+  height: 12px;
+  width: 12px;
+}
+
 .footer-link {
   color: var(--paper);
   font-weight: 600;

@@ -372,6 +372,47 @@ button {
   color: var(--paper);
 }
 
+.track-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.volume-toggle {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--paper-muted);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  transition: color 180ms var(--ease-out);
+}
+
+.volume-toggle:hover,
+.volume-toggle:focus-visible {
+  color: var(--paper);
+}
+
+.volume-slider {
+  width: 72px;
+  height: 4px;
+  appearance: none;
+  background: rgba(242, 243, 245, 0.16);
+  border-radius: 999px;
+  accent-color: var(--crimson);
+  cursor: pointer;
+}
+
 /* About + Pillars */
 .about-split {
   display: grid;

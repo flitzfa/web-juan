@@ -75,6 +75,39 @@ if (slides.length > 1 && !reduceMotion) {
 
 const playSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>`;
 const pauseSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+const volumeOnSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const volumeOffSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+let sharedVolume = (() => {
+  try {
+    const saved = Number(localStorage.getItem("juanenriquez_volume"));
+    return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 1;
+  } catch {
+    return 1;
+  }
+})();
+let lastNonZeroVolume = sharedVolume > 0 ? sharedVolume : 1;
+
+function applyVolumeToAll(val) {
+  sharedVolume = val;
+  if (val > 0) lastNonZeroVolume = val;
+  try {
+    localStorage.setItem("juanenriquez_volume", String(val));
+  } catch {}
+
+  const isMuted = val === 0;
+  document.querySelectorAll(".track-audio").forEach((a) => {
+    a.volume = val;
+    a.muted = isMuted;
+  });
+  document.querySelectorAll(".volume-slider").forEach((s) => {
+    s.value = String(val);
+  });
+  document.querySelectorAll(".volume-toggle").forEach((btn) => {
+    btn.innerHTML = isMuted ? volumeOffSvg : volumeOnSvg;
+    btn.setAttribute("aria-label", isMuted ? "Activar sonido" : "Silenciar");
+  });
+}
 
 function createTrackRow(track, index) {
   const article = document.createElement("article");
@@ -90,9 +123,18 @@ function createTrackRow(track, index) {
     <div class="track-scrubber">
       <input class="player-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de ${track.title}" />
       <span class="player-time">0:00 / 0:00</span>
+      <div class="volume-control">
+        <button class="volume-toggle" type="button" aria-label="Silenciar">${sharedVolume === 0 ? volumeOffSvg : volumeOnSvg}</button>
+        <input class="volume-slider" type="range" min="0" max="1" value="${sharedVolume}" step="0.01" aria-label="Volumen de ${track.title}" />
+      </div>
     </div>
     <audio class="track-audio" preload="metadata" src="${track.audio}"></audio>
   `;
+  const audio = article.querySelector("audio");
+  if (audio) {
+    audio.volume = sharedVolume;
+    audio.muted = sharedVolume === 0;
+  }
   return article;
 }
 
@@ -176,12 +218,23 @@ document.addEventListener("ended", (event) => {
 }, true);
 
 document.addEventListener("input", (event) => {
+  const vol = event.target.closest(".volume-slider");
+  if (vol) {
+    applyVolumeToAll(Number(vol.value));
+    return;
+  }
   const progress = event.target.closest(".player-progress");
   if (!progress) return;
   const audio = progress.closest(".track-row")?.querySelector("audio");
   if (!audio || !audio.duration) return;
   audio.currentTime = (Number(progress.value) / 100) * audio.duration;
   updatePlayer(audio);
+});
+
+document.addEventListener("click", (event) => {
+  const volBtn = event.target.closest(".volume-toggle");
+  if (!volBtn) return;
+  applyVolumeToAll(sharedVolume === 0 ? lastNonZeroVolume : 0);
 });
 
 const lightbox = document.querySelector("#imageLightbox");

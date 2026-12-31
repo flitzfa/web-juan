@@ -201,6 +201,41 @@ button {
   color: var(--paper-muted);
 }
 
+.volume-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volume-toggle {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--paper-muted);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  transition: color 180ms var(--ease-out);
+}
+
+.volume-toggle:hover,
+.volume-toggle:focus-visible {
+  color: var(--paper);
+}
+
+.volume-slider {
+  width: 110px;
+  height: 4px;
+  appearance: none;
+  background: rgba(242, 243, 245, 0.16);
+  border-radius: 999px;
+  accent-color: var(--crimson);
+  cursor: pointer;
+}
+
 .actions-row {
   margin-top: 20px;
   padding-top: 16px;

@@ -51,6 +51,39 @@ const tracks = [
 
 const playSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>`;
 const pauseSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+const volumeOnSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const volumeOffSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+let sharedVolume = (() => {
+  try {
+    const saved = Number(localStorage.getItem("juanenriquez_volume"));
+    return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 1;
+  } catch {
+    return 1;
+  }
+})();
+let lastNonZeroVolume = sharedVolume > 0 ? sharedVolume : 1;
+
+function applyVolumeToAll(val) {
+  sharedVolume = val;
+  if (val > 0) lastNonZeroVolume = val;
+  try {
+    localStorage.setItem("juanenriquez_volume", String(val));
+  } catch {}
+
+  const isMuted = val === 0;
+  document.querySelectorAll("audio").forEach((a) => {
+    a.volume = val;
+    a.muted = isMuted;
+  });
+  document.querySelectorAll(".volume-slider").forEach((s) => {
+    s.value = String(val);
+  });
+  document.querySelectorAll(".volume-toggle").forEach((btn) => {
+    btn.innerHTML = isMuted ? volumeOffSvg : volumeOnSvg;
+    btn.setAttribute("aria-label", isMuted ? "Activar sonido" : "Silenciar");
+  });
+}
 
 const tracksGrid = document.querySelector("#tracksGrid");
 
@@ -97,15 +130,33 @@ function createTrackCard(track, index) {
         </div>
         <audio preload="metadata" src="${track.audio}"></audio>
       </div>
-      <a class="track-page-link" href="${track.page}">Abrir página del tema →</a>
+      <div class="track-footer-row">
+        <a class="track-page-link" href="${track.page}">Abrir página del tema →</a>
+        <div class="volume-control">
+          <button class="volume-toggle" type="button" aria-label="Silenciar">${sharedVolume === 0 ? volumeOffSvg : volumeOnSvg}</button>
+          <input class="volume-slider" type="range" min="0" max="1" value="${sharedVolume}" step="0.01" aria-label="Volumen de ${track.title}" />
+        </div>
+      </div>
     </div>
   `;
 
   const audio = card.querySelector("audio");
+  audio.volume = sharedVolume;
+  audio.muted = sharedVolume === 0;
   const playButton = card.querySelector(".play-button");
   const progress = card.querySelector(".progress");
   const currentTime = card.querySelector(".current-time");
   const duration = card.querySelector(".duration");
+  const volumeSlider = card.querySelector(".volume-slider");
+  const volumeToggle = card.querySelector(".volume-toggle");
+
+  volumeSlider.addEventListener("input", () => {
+    applyVolumeToAll(Number(volumeSlider.value));
+  });
+
+  volumeToggle.addEventListener("click", () => {
+    applyVolumeToAll(sharedVolume === 0 ? lastNonZeroVolume : 0);
+  });
 
   playButton.addEventListener("click", async () => {
     if (audio.paused) {

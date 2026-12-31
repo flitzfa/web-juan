@@ -391,6 +391,40 @@ button {
   white-space: nowrap;
 }
 
+.volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.volume-toggle {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--paper-muted);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  transition: color 180ms var(--ease-out);
+}
+
+.volume-toggle:hover,
+.volume-toggle:focus-visible {
+  color: var(--gold);
+}
+
+.volume-slider {
+  width: 76px;
+  height: 4px;
+  appearance: none;
+  background: rgba(246, 248, 250, 0.16);
+  border-radius: 999px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
 /* Momentos */
 .moments-grid {
   margin-top: 32px;
