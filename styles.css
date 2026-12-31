@@ -130,6 +130,18 @@ body {
   transform: scale(1.04);
 }
 
+#audio-toggle #audio-icon-pause {
+  display: none;
+}
+
+#audio-toggle.is-playing #audio-icon-play {
+  display: none;
+}
+
+#audio-toggle.is-playing #audio-icon-pause {
+  display: block;
+}
+
 #audio-progress::-webkit-slider-thumb {
   appearance: none;
   background: var(--brass);

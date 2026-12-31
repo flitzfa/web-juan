@@ -163,6 +163,19 @@ button {
   transform: scale(1.04);
 }
 
+.play-toggle [hidden],
+.play-toggle .icon-pause {
+  display: none;
+}
+
+.play-toggle.is-playing .icon-play {
+  display: none;
+}
+
+.play-toggle.is-playing .icon-pause {
+  display: block;
+}
+
 .progress-col {
   flex: 1;
   display: flex;

@@ -16,6 +16,7 @@ const formatTime = (seconds) =>
     : "0:00";
 
 const setPlayingState = (playing) => {
+  button?.classList.toggle("is-playing", playing);
   iconPlay?.toggleAttribute("hidden", playing);
   iconPause?.toggleAttribute("hidden", !playing);
   button?.setAttribute("aria-label", playing ? "Pausar canción" : "Reproducir canción");

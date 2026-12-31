@@ -81,6 +81,7 @@ function formatAudioTime(seconds) {
 function setAudioPlayingState(isPlaying) {
   if (!audioToggle) return;
 
+  audioToggle.classList.toggle("is-playing", isPlaying);
   audioIconPlay?.classList.toggle("hidden", isPlaying);
   audioIconPause?.classList.toggle("hidden", !isPlaying);
   audioToggle.setAttribute(
